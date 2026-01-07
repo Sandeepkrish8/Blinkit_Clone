@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blinkit Clone</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#products">Skip to content</a>
+  <header role="banner" class="site-header">
+    <div class="logo-container">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxBtvwDpmgZ5hghESM6yHRycv0cpBl7ufCNSefhrqCb_7gRy8qevg9X9mzW39k2APoXmk&usqp=CAU" alt="Blinkit logo" class="logo">
+      <div class="location-info" aria-live="polite">
+        <button class="location-btn" aria-label="Change delivery location">Sector 51, Gurgaon · 8 min</button>
+      </div>
+    </div>
+
+    <div class="search-login" role="search">
+      <label for="search" class="sr-only">Search products</label>
+      <div class="search-wrapper">
+        <input id="search" name="q" type="search" placeholder="Search products" aria-label="Search products" autocomplete="off">
+        <div id="search-suggestions" class="search-suggestions" role="listbox" hidden>
+          <div id="suggestions-list" class="suggestions-list"></div>
+        </div>
+      </div>
+      <a href="#" class="login-link">Login</a>
+    </div>
+
+    <div class="header-buttons">
+      <button class="wishlist-button" aria-label="View wishlist" title="Wishlist">
+        <i class="far fa-heart"></i>
+        <span class="wishlist-count">0</span>
+      </button>
+      
+      <button class="orders-button" aria-label="View orders" title="My Orders">
+        <i class="fas fa-box"></i>
+        <span class="orders-count">0</span>
+      </button>
+
+      <button class="cart-button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cart-drawer" aria-label="Shopping cart">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-badge" aria-live="polite">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" role="main">
+    <!-- Banner -->
+     <div class="banner">
+        <img src="https://cdn.grofers.com/cdn-cgi/image/f=auto,fit=scale-down,q=70,metadata=none,w=2700/layout-engine/2022-05/Group-33704.jpg" alt="Banner">
+     </div>
+
+
+     <!-- Offers -->
+<div class="offers">
+  <img src="https://cdn.grofers.com/cdn-cgi/image/f=auto,fit=scale-down,q=70,metadata=none,w=720/layout-engine/2023-07/pharmacy-WEB.jpg" alt="Pharmacy Offer">
+  <img src="https://cdn.grofers.com/cdn-cgi/image/f=auto,fit=scale-down,q=70,metadata=none,w=720/layout-engine/2023-07/Pet-Care_WEB.jpg" alt="Pet Care Offer">
+  <img src="https://cdn.grofers.com/cdn-cgi/image/f=auto,fit=scale-down,q=70,metadata=none,w=720/layout-engine/2023-03/babycare-WEB.jpg" alt="Baby Care Offer">
+</div>
+
+<!--Categories-->
+<!-- Categories (Text Only) -->
+<section class="categories" role="tablist" aria-label="Product categories">
+  <button class="category-card active" data-category="All" role="tab" aria-selected="true">All</button>
+  <button class="category-card" data-category="Fruits & Veggies" role="tab" aria-selected="false">Fruits & Veggies</button>
+  <button class="category-card" data-category="Dairy & Bread" role="tab" aria-selected="false">Dairy & Bread</button>
+  <button class="category-card" data-category="Snacks" role="tab" aria-selected="false">Snacks</button>
+  <button class="category-card" data-category="Drinks" role="tab" aria-selected="false">Drinks</button>
+  <button class="category-card" data-category="Household" role="tab" aria-selected="false">Household</button>
+  <button class="category-card" data-category="Pet Care" role="tab" aria-selected="false">Pet Care</button>
+</section>
+
+<!-- Filters & Sort -->
+<div class="filters-section">
+  <div class="filter-group">
+    <label for="sort">Sort by:</label>
+    <select id="sort" aria-label="Sort products">
+      <option value="">Default</option>
+      <option value="price-asc">Price: Low to High</option>
+      <option value="price-desc">Price: High to Low</option>
+      <option value="discount">Best Discounts</option>
+    </select>
+  </div>
+</div>
+
+
+
+<!--Products-->
+<section class="products" id="products"></section>  </main>
+<!-- Cart Drawer -->
+<div id="cart-drawer" class="cart-drawer" aria-hidden="true" role="dialog" aria-label="Shopping cart">
+  <div class="cart-header">
+    <h2>My Cart</h2>
+    <button class="cart-close" aria-label="Close cart">&times;</button>
+  </div>
+  <div class="cart-items" id="cart-items"></div>
+  <div class="cart-footer">
+    <div class="bill-details" id="bill-details"></div>
+    <button class="checkout-btn">Checkout</button>
+  </div>
+</div>
+
+<!-- Checkout Modal -->
+<div id="checkout-modal" class="checkout-modal" aria-hidden="true" role="dialog" aria-label="Checkout">
+  <div class="checkout-content">
+    <div class="checkout-header">
+      <h2>Checkout</h2>
+      <button class="checkout-close" aria-label="Close checkout">&times;</button>
+    </div>
+    
+    <div class="checkout-body">
+      <!-- Step Indicator -->
+      <div class="checkout-steps">
+        <div class="step active" data-step="address">
+          <span class="step-number">1</span>
+          <span class="step-label">Address</span>
+        </div>
+        <div class="step" data-step="payment">
+          <span class="step-number">2</span>
+          <span class="step-label">Payment</span>
+        </div>
+        <div class="step" data-step="summary">
+          <span class="step-number">3</span>
+          <span class="step-label">Summary</span>
+        </div>
+      </div>
+
+      <!-- Step 1: Address -->
+      <div class="checkout-step active" id="step-address">
+        <h3>Delivery Address</h3>
+        <form id="address-form" class="address-form">
+          <div class="form-group">
+            <label for="fullname">Full Name *</label>
+            <input type="text" id="fullname" name="fullname" required aria-required="true" placeholder="Enter your full name">
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number *</label>
+            <input type="tel" id="phone" name="phone" required aria-required="true" placeholder="Enter 10-digit phone number" pattern="\d{10}">
+          </div>
+          <div class="form-group">
+            <label for="address">Address *</label>
+            <textarea id="address" name="address" required aria-required="true" placeholder="Enter complete address" rows="3"></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="city">City *</label>
+              <input type="text" id="city" name="city" required aria-required="true" placeholder="City">
+            </div>
+            <div class="form-group">
+              <label for="pincode">Pincode *</label>
+              <input type="text" id="pincode" name="pincode" required aria-required="true" placeholder="6-digit pincode" pattern="\d{6}">
+            </div>
+          </div>
+          <button type="button" class="btn-primary" id="next-payment" aria-label="Proceed to payment">Continue to Payment</button>
+        </form>
+      </div>
+
+      <!-- Step 2: Payment -->
+      <div class="checkout-step" id="step-payment">
+        <h3>Payment Method</h3>
+        <div class="payment-methods">
+          <label class="payment-option">
+            <input type="radio" name="payment" value="upi" checked>
+            <div class="payment-card">
+              <i class="fas fa-mobile-alt"></i>
+              <span>UPI</span>
+            </div>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payment" value="card">
+            <div class="payment-card">
+              <i class="fas fa-credit-card"></i>
+              <span>Credit/Debit Card</span>
+            </div>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payment" value="wallet">
+            <div class="payment-card">
+              <i class="fas fa-wallet"></i>
+              <span>Digital Wallet</span>
+            </div>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payment" value="cod">
+            <div class="payment-card">
+              <i class="fas fa-money-bill"></i>
+              <span>Cash on Delivery</span>
+            </div>
+          </label>
+        </div>
+        <div class="checkout-actions">
+          <button type="button" class="btn-secondary" id="back-address" aria-label="Go back to address">Back</button>
+          <button type="button" class="btn-primary" id="next-summary" aria-label="Review order summary">Review Order</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Summary -->
+      <div class="checkout-step" id="step-summary">
+        <h3>Order Summary</h3>
+        <div class="summary-container">
+          <div class="summary-section">
+            <h4>Delivery Address</h4>
+            <p id="summary-address" class="summary-text"></p>
+          </div>
+          <div class="summary-section">
+            <h4>Payment Method</h4>
+            <p id="summary-payment" class="summary-text"></p>
+          </div>
+          <div class="summary-section">
+            <h4>Order Items</h4>
+            <div id="summary-items" class="summary-items"></div>
+          </div>
+          <div class="summary-section bill-summary">
+            <div class="bill-row">
+              <span>Items Total</span>
+              <span id="summary-items-total">₹0</span>
+            </div>
+            <div class="bill-row" id="summary-promo-row" style="display:none;">
+              <span>Promo Discount</span>
+              <span id="summary-promo">-₹0</span>
+            </div>
+            <div class="bill-row">
+              <span>Delivery Charge</span>
+              <span id="summary-delivery">₹25</span>
+            </div>
+            <div class="bill-row">
+              <span>Handling Charge</span>
+              <span id="summary-handling">₹2</span>
+            </div>
+            <div class="bill-row" id="summary-small-cart-row" style="display:none;">
+              <span>Small Cart Charge</span>
+              <span id="summary-small-cart">₹20</span>
+            </div>
+            <div class="bill-row total">
+              <span>Grand Total</span>
+              <span id="summary-total">₹0</span>
+            </div>
+          </div>
+        </div>
+        <div class="checkout-actions">
+          <button type="button" class="btn-secondary" id="back-payment" aria-label="Go back to payment">Back</button>
+          <button type="button" class="btn-primary" id="place-order" aria-label="Place order">Place Order</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Order Success Modal -->
+<div id="success-modal" class="success-modal" aria-hidden="true" role="dialog" aria-label="Order placed successfully">
+  <div class="success-content">
+    <div class="success-icon">✓</div>
+    <h2>Order Placed Successfully!</h2>
+    <p id="success-order-id"></p>
+    <p class="success-message">Your order will be delivered within 10 minutes</p>
+    <button class="btn-primary" id="continue-shopping" aria-label="Continue shopping">Continue Shopping</button>
+  </div>
+</div>
+
+<!-- Wishlist Modal -->
+<div id="wishlist-modal" class="modal-drawer" aria-hidden="true" role="dialog" aria-label="Wishlist">
+  <div class="modal-header">
+    <h2><i class="far fa-heart"></i> My Wishlist</h2>
+    <button class="modal-close" aria-label="Close wishlist">&times;</button>
+  </div>
+  <div class="modal-content" id="wishlist-items"></div>
+</div>
+
+<!-- Orders History Modal -->
+<div id="orders-modal" class="modal-drawer" aria-hidden="true" role="dialog" aria-label="Order History">
+  <div class="modal-header">
+    <h2><i class="fas fa-box"></i> My Orders</h2>
+    <button class="modal-close" aria-label="Close orders">&times;</button>
+  </div>
+  <div class="modal-content" id="orders-items"></div>
+</div>
+
+<!-- Recently Viewed Section -->
+<div id="recently-viewed-section" class="recently-viewed-section" style="display: none;">
+  <h3>Recently Viewed</h3>
+  <div class="recently-viewed-container" id="recently-viewed-container"></div>
+</div>
+
+<!-- Toast notifications -->
+<div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+<!--footer-->
+<footer class="footer" role="contentinfo">
+  <div class="footer-content">
+    <!-- Company Info -->
+    <div class="footer-section">
+      <h3>About Blinkit</h3>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+      </ul>
+    </div>
+
+    <!-- Useful Links -->
+    <div class="footer-section">
+      <h3>Help & Support</h3>
+      <ul>
+        <li><a href="#">FAQs</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Track Order</a></li>
+        <li><a href="#">Return Policy</a></li>
+      </ul>
+    </div>
+
+    <!-- Policy Links -->
+    <div class="footer-section">
+      <h3>Policies</h3>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms & Conditions</a></li>
+        <li><a href="#">Cookie Policy</a></li>
+        <li><a href="#">Shipping Policy</a></li>
+      </ul>
+    </div>
+
+    <!-- Social Links -->
+    <div class="footer-section">
+      <h3>Follow Us</h3>
+      <div class="social-links">
+        <a href="#" aria-label="Facebook" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Instagram" class="social-icon"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="Twitter" class="social-icon"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="LinkedIn" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Bottom -->
+  <div class="footer-bottom">
+    <p>&copy; 2026 Blinkit Clone. All rights reserved.</p>
+    <p class="footer-credit">Made with <span class="heart">❤</span> by Sandeep Krish</p>
+  </div>
+</footer>
+</body>
+</html>
